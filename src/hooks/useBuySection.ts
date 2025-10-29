@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
-import { useProducts, useAccessories } from '@/hooks/useProducts';
-import { useOrderSubmission } from '@/hooks/useOrderSubmission';
+// Database hooks removed - using mock data
+
 
 export const useBuySection = () => {
   const [selectedEdition, setSelectedEdition] = useState('');
@@ -17,9 +17,28 @@ export const useBuySection = () => {
   const [isEngravingModalOpen, setIsEngravingModalOpen] = useState(false);
   const [privacyPreference, setPrivacyPreference] = useState(false);
 
-  const { data: editions = [], isLoading: loadingProducts, error: productsError } = useProducts();
-  const { data: accessories = [], isLoading: loadingAccessories, error: accessoriesError } = useAccessories();
-  const orderMutation = useOrderSubmission();
+  // Mock data since database hooks were removed
+  const editions = [
+    { value: 'standard', name: 'Standard Edition', price: 2500 },
+    { value: 'premium', name: 'Premium Edition', price: 3500 }
+  ];
+  const accessories = [
+    { name: 'Straw Cap', price: 200 },
+    { name: 'Cleaning Kit', price: 150 }
+  ];
+  const loadingProducts = false;
+  const loadingAccessories = false;
+  const productsError = null;
+  const accessoriesError = null;
+  // Order submission functionality removed
+  const orderMutation = {
+    mutate: (data: any) => {
+      console.log('Order submission disabled:', data);
+      alert('Order functionality has been disabled. This is now a display-only website.');
+    },
+    isLoading: false,
+    error: null
+  };
 
   const handleAccessoryToggle = (accessory: string) => {
     if (!selectedColor) return;
@@ -81,7 +100,7 @@ export const useBuySection = () => {
     };
     
     console.log('Order data:', orderData);
-    console.log('=== CALLING ORDER MUTATION ===');
+    console.log('=== ORDER SUBMISSION DISABLED ===');
     
     orderMutation.mutate(orderData);
   };

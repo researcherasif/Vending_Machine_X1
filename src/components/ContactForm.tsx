@@ -5,12 +5,17 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useContacts } from '@/hooks/useContacts';
+
 import { useNavigate } from 'react-router-dom';
 import { Send, User, Mail, MessageSquare, FileText } from 'lucide-react';
 
 export const ContactForm = () => {
-  const { submitContact } = useContacts();
+  // Contact form functionality disabled
+  const submitContact = async (data: any) => {
+    console.log('Contact form submission disabled:', data);
+    alert('Contact form has been disabled. This is now a display-only website.');
+    return { success: false };
+  };
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',

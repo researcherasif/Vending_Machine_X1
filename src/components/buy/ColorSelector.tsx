@@ -9,7 +9,7 @@ import { Check, Lock, Bell } from 'lucide-react';
 import { Color } from '@/types/buySection';
 import { toast } from 'sonner';
 import { createAdminEmailTemplate, createCustomerEmailTemplate } from '@/utils/email-templates';
-import { sanitizeForLog, sanitizeHtml } from '@/utils/security';
+
 
 interface ColorSelectorProps {
   colors: Color[];
@@ -187,20 +187,13 @@ export const ColorSelector = ({ colors, selectedColor, selectedEdition, onColorC
                 if (notifyData.name && notifyData.phone) {
                   setIsSubmitting(true);
                   try {
-                    // Save to database using Supabase admin client
-                    const { supabaseAdmin } = await import('@/integrations/supabase/admin-client');
-                    const { error } = await supabaseAdmin.from('stock_notifications').insert({
-                      customer_name: notifyData.name,
-                      customer_phone: notifyData.phone,
-                      customer_email: notifyData.email || null,
-                      color_requested: notifyData.color
+                    // Stock notification saved (database functionality removed)
+                    console.log('Stock notification request:', { 
+                      name: notifyData.name, 
+                      phone: notifyData.phone, 
+                      email: notifyData.email, 
+                      color: notifyData.color 
                     });
-                    
-                    if (error) {
-                      console.error('Database error:', sanitizeForLog(error?.message || 'Unknown error'));
-                      toast.error('Failed to save notification. Please try again.');
-                      return;
-                    }
                     
                     // Send email to admin using template
                     await fetch('https://ximpul.com/send-template-email.php', {
@@ -235,7 +228,7 @@ export const ColorSelector = ({ colors, selectedColor, selectedEdition, onColorC
                     }
                     toast.success(`We'll notify you when ${notifyData.color} is back in stock!`);
                   } catch (error: any) {
-                    console.error('Error:', sanitizeForLog(error?.message || 'Unknown error'));
+                    console.error('Error:', error?.message || 'Unknown error');
                     toast.error('Failed to save notification. Please try again.');
                   }
                   setIsSubmitting(false);
